@@ -16,16 +16,57 @@ class Bat extends PositionComponent
 
   final Radius cornerRadius;
 
-  final _paint = Paint()
-    ..color = const Color(0xff1e6091)
-    ..style = PaintingStyle.fill;
+  final _bodyPaint = Paint()..color = const Color(0xff1a1a2e);
+  final _pinPaint = Paint()..color = const Color(0xffffd700);
+  final _corePaint = Paint()..color = const Color(0xff39ff14);
+  final _coreInnerPaint = Paint()..color = const Color(0xffaaffaa);
+  final _borderPaint = Paint()
+    ..color = const Color(0xff39ff14)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.5;
 
   @override
   void render(Canvas canvas) {
     super.render(canvas);
+
+    final w = size.x;
+    final h = size.y;
+
+    // Patitas doradas (arriba y abajo)
+    const pinCount = 8;
+    final pinWidth = w / (pinCount * 2);
+    for (int i = 0; i < pinCount; i++) {
+      final x = pinWidth + i * (pinWidth * 2);
+      // patitas arriba
+      canvas.drawRect(
+        Rect.fromLTWH(x, -h * 0.15, pinWidth, h * 0.2),
+        _pinPaint,
+      );
+      // patitas abajo
+      canvas.drawRect(Rect.fromLTWH(x, h * 0.95, pinWidth, h * 0.2), _pinPaint);
+    }
+
+    // Cuerpo del chip (oscuro)
     canvas.drawRRect(
       RRect.fromRectAndRadius(Offset.zero & size.toSize(), cornerRadius),
-      _paint,
+      _bodyPaint,
+    );
+
+    // Borde verde neón
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size.toSize(), cornerRadius),
+      _borderPaint,
+    );
+
+    // Círculo central (el "núcleo" del chip)
+    canvas.drawCircle(Offset(w / 2, h / 2), h * 0.3, _corePaint);
+    canvas.drawCircle(Offset(w / 2, h / 2), h * 0.15, _coreInnerPaint);
+
+    // Marca de orientación (puntito en esquina, típico de los chips)
+    canvas.drawCircle(
+      Offset(w * 0.1, h * 0.5),
+      h * 0.08,
+      Paint()..color = const Color(0xff666666),
     );
   }
 

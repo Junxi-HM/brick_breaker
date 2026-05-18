@@ -4,14 +4,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../brick_breaker.dart';
 import '../config.dart';
-import 'overlay_screen.dart'; // Add this import
-import 'score_card.dart'; // And this one too
+import 'overlay_screen.dart';
+import 'score_card.dart';
 
 class GameApp extends StatefulWidget {
-  // Modify this line
   const GameApp({super.key});
 
-  @override // Add from here...
+  @override
   State<GameApp> createState() => _GameAppState();
 }
 
@@ -22,7 +21,7 @@ class _GameAppState extends State<GameApp> {
   void initState() {
     super.initState();
     game = BrickBreaker();
-  } // To here.
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +29,8 @@ class _GameAppState extends State<GameApp> {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         textTheme: GoogleFonts.pressStart2pTextTheme().apply(
-          bodyColor: const Color(0xff184e77),
-          displayColor: const Color(0xff184e77),
+          bodyColor: const Color(0xff39ff14),
+          displayColor: const Color(0xff39ff14),
         ),
       ),
       home: Scaffold(
@@ -40,7 +39,7 @@ class _GameAppState extends State<GameApp> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xffa9d6e5), Color(0xfff2e8cf)],
+              colors: [Color(0xff050814), Color(0xff0a0a23)],
             ),
           ),
           child: SafeArea(
@@ -48,7 +47,6 @@ class _GameAppState extends State<GameApp> {
               padding: const EdgeInsets.all(16),
               child: Center(
                 child: Column(
-                  // Modify from here...
                   children: [
                     ScoreCard(score: game.score),
                     Expanded(
@@ -61,18 +59,18 @@ class _GameAppState extends State<GameApp> {
                             overlayBuilderMap: {
                               PlayState.welcome.name: (context, game) =>
                                   const OverlayScreen(
-                                    title: 'TAP TO PLAY',
-                                    subtitle: 'Use arrow keys or swipe',
+                                    title: '> RUN GAME',
+                                    subtitle: 'Firewall arriba: 2 hits / 3 pts',
                                   ),
                               PlayState.gameOver.name: (context, game) =>
                                   const OverlayScreen(
-                                    title: 'G A M E   O V E R',
-                                    subtitle: 'Tap to Play Again',
+                                    title: 'SYSTEM   CRASH',
+                                    subtitle: 'Tap to reboot',
                                   ),
                               PlayState.won.name: (context, game) =>
                                   const OverlayScreen(
-                                    title: 'Y O U   W O N ! ! !',
-                                    subtitle: 'Tap to Play Again',
+                                    title: 'ACCESS  GRANTED',
+                                    subtitle: 'Tap to replay',
                                   ),
                             },
                           ),
@@ -80,7 +78,7 @@ class _GameAppState extends State<GameApp> {
                       ),
                     ),
                   ],
-                ), // To here.
+                ),
               ),
             ),
           ),

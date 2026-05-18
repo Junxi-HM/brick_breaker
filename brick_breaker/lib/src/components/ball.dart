@@ -18,14 +18,43 @@ class Ball extends CircleComponent
   }) : super(
          radius: radius,
          anchor: Anchor.center,
-         paint: Paint()
-           ..color = const Color(0xff1e6091)
-           ..style = PaintingStyle.fill,
+         paint: Paint()..color = Colors.transparent,
          children: [CircleHitbox()],
        );
 
   final Vector2 velocity;
   final double difficultyModifier;
+
+  @override
+  void render(Canvas canvas) {
+    final size = radius * 2;
+    final center = Offset(radius, radius);
+
+    // Halo exterior
+    canvas.drawCircle(
+      center,
+      radius * 1.4,
+      Paint()..color = const Color(0xff39ff14),
+    );
+
+    // Cuadrado base
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size, size),
+      Paint()..color = const Color(0xff39ff14),
+    );
+
+    // Núcleo interior
+    canvas.drawRect(
+      Rect.fromLTWH(radius * 0.4, radius * 0.4, radius * 1.2, radius * 1.2),
+      Paint()..color = const Color(0xffaaffaa),
+    );
+
+    // Punto central
+    canvas.drawRect(
+      Rect.fromLTWH(radius * 0.75, radius * 0.75, radius * 0.5, radius * 0.5),
+      Paint()..color = Colors.white,
+    );
+  }
 
   @override
   void update(double dt) {
@@ -51,7 +80,6 @@ class Ball extends CircleComponent
           RemoveEffect(
             delay: 0.35,
             onComplete: () {
-              // Modify from here
               game.playState = PlayState.gameOver;
             },
           ),

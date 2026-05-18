@@ -1,7 +1,3 @@
-// Copyright 2023 The Flutter Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -50,11 +46,8 @@ class BrickBreaker extends FlameGame
   @override
   FutureOr<void> onLoad() async {
     super.onLoad();
-
     camera.viewfinder.anchor = Anchor.topLeft;
-
     world.add(PlayArea());
-
     playState = PlayState.welcome;
   }
 
@@ -90,13 +83,15 @@ class BrickBreaker extends FlameGame
 
     world.addAll([
       for (var i = 0; i < brickColors.length; i++)
-        for (var j = 1; j <= 5; j++)
+        for (var j = 1; j <= 1; j++)
           Brick(
             position: Vector2(
               (i + 0.5) * brickWidth + (i + 1) * brickGutter,
               (j + 2.0) * brickHeight + j * brickGutter,
             ),
             color: brickColors[i],
+            row: j,
+            maxHits: (j <= 2) ? 2 : 1,
           ),
     ]);
   }
@@ -126,5 +121,5 @@ class BrickBreaker extends FlameGame
   }
 
   @override
-  Color backgroundColor() => const Color(0xfff2e8cf);
+  Color backgroundColor() => const Color(0xff050814);
 }
